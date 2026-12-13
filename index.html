@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <script>try{if(!localStorage.rqIntro&&!location.search&&!location.hash&&/^http/.test(location.protocol))location.replace('intro.html')}catch(e){}</script>
 <script>document.documentElement.classList.add("rq-wait")</script>
-<style>html.rq-wait body>*:not(header):not(#rqld):not(script):not(style){display:none!important}html.rq-wait header nav{visibility:hidden}#rqld{display:none}html.rq-wait #rqld{display:flex;justify-content:center;padding:96px 0}#rqld i{width:36px;height:36px;border-radius:50%;border:3px solid rgba(128,140,160,.3);border-top-color:#2B6BE0;animation:rqsp .8s linear infinite}@keyframes rqsp{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#rqld i{animation-duration:2.4s}}</style>
+<style>html.rq-wait body>*:not(header):not(#rqld):not(script):not(style){display:none!important}html.rq-wait header nav{visibility:hidden}#rqld{display:none}html.rq-wait #rqld{display:flex;justify-content:center;padding:96px 0}#rqld i{width:36px;height:36px;border-radius:50%;border:3px solid rgba(128,140,160,.3);border-top-color:#2B6BE0;animation:rqsp .8s linear infinite}@keyframes rqsp{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#rqld i{animation-duration:2.4s}}.fbar{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 16px}
+.fbar select,.fbar input[type=search],.fbar button,.fbar label{min-width:0;width:100%;font:inherit;font-size:14px;color:inherit;background:transparent;border:1px solid rgba(127,150,175,.4);border-radius:10px;padding:9px 10px}
+.fbar option{color:#111;background:#fff}.fbar input[type=search]{grid-column:1/-1}.fbar label{display:flex;gap:6px;align-items:center;cursor:pointer}.fbar button{cursor:pointer}
+@media(min-width:700px){.fbar{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}}
+</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>رقيب | تركيب وصيانة كاميرات المراقبة</title>
 <meta name="description" content="تركيب وصيانة كاميرات المراقبة للبيوت والمحلات والشركات. معاينة مجانية وضمان على الشغل.">
@@ -692,9 +696,39 @@ function calc(){const q=quote();$("k5").innerHTML=q?q.L.map(l=>`<div class="it">
 var cart={},cat="الكل",$=function(i){return document.getElementById(i)};
 function fm(n){return n.toLocaleString("ar-EG")}
 function tabs(){const cs=["الكل"].concat(S.cats.filter(c=>P.some(x=>!x.h&&x.c==c)));if(P.some(isFav))cs.push("♥ المفضلة");if(!cs.includes(cat))cat="الكل";$("tabs").innerHTML=cs.map(c=>`<button class="${c==cat?"on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}
-function prods(){$("pg").innerHTML=P.map((x,i)=>x.h||(cat=="♥ المفضلة"?!isFav(x):(x.sy||cat!="الكل"&&x.c!=cat))||qs&&!x.n.toLowerCase().includes(qs)?"":card(x,i)).join("")||'<p style="color:var(--mut);grid-column:1/-1">مفيش منتجات هنا.</p>'}
+/* فلتر المنتجات والسيستمات */
+var FL={pg:{},sg:{}};
+const FTXT=x=>[x.n,x.d,x.ds,Array.isArray(x.f)?x.f.join(" "):x.f].join(" ").replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[أإآ]/g,"ا").toLowerCase();
+const FPR=x=>+x.o||+x.p||0;
+const FAC={
+br:["الماركة",t=>[["Hikvision",/hikvision|هيك ?فيجن/],["HiLook",/hi ?look|هاي ?لوك/],["Dahua",/dahua|داهوا/],["EZVIZ",/ezviz|ايزفيز/],["Imou",/imou|ايمو/],["TP-Link",/tp-?link|tapo/]].filter(b=>b[1].test(t)).map(b=>b[0])],
+mp:["الدقة",t=>(t.match(/(?<![\d.])(2|3|4|5|6|8) ?(mp|m(?![a-z])|ميجا(?! ?بايت))/g)||[]).map(v=>parseInt(v)+" ميجا")],
+cn:["عدد الكاميرات",t=>{const m=t.match(/(\d+) ?كامير/);let n=m?+m[1]:0;if(!n)[["كاميرتين",2],["تلات",3],["ثلاث",3],["اربع",4],["خمس",5],["ست ",6],["تمان",8],["ثمان",8]].some(w=>t.includes(w[0])&&(n=w[1]));return n?[n+" كاميرات"]:[]}],
+hd:["الهارد",t=>(t.match(/(\d+) ?(tb|تيرا)|(500|320) ?(gb|جيجا)/g)||[]).map(v=>parseInt(v)+(/tb|تيرا/.test(v)?" تيرا":" جيجا"))],
+net:["النوع",t=>[["IP شبكية",/(?<![a-z])ip(?![a-z])|شبكي/],["واي فاي",/wi-?fi|واي ?فاي|لاسلك/],["متحركة",/pan|ptz|متحرك/],["داخلية",/indoor|داخلي/],["خارجية",/outdoor|خارجي/],["صوت",/صوت|مايك|ميكروفون|audio/],["ألوان ليلاً",/colorvu|hybr[ie]d|haybred|الوان/]].filter(b=>b[1].test(t)).map(b=>b[0])]};
+function flist(id,base){const f=FL[id];let l=base.filter(a=>{const x=a[0],t=FTXT(x),p=FPR(x);
+if(f.q&&!t.includes(f.q))return false;if(f.max&&p>+f.max)return false;if(f.of&&!x.o)return false;if(f.av&&x.s===0)return false;
+return Object.keys(FAC).every(k=>!f[k]||FAC[k][1](t).includes(f[k]))});
+if(f.so=="up")l.sort((a,b)=>FPR(a[0])-FPR(b[0]));if(f.so=="dn")l.sort((a,b)=>FPR(b[0])-FPR(a[0]));
+if(f.so=="off")l.sort((a,b)=>(b[0].o?1-b[0].o/b[0].p:0)-(a[0].o?1-a[0].o/a[0].p:0));return l}
+function fbar(id,base,redraw){const g=$(id);if(!g)return;let bar=$("fb_"+id);
+if(!bar){bar=document.createElement("div");bar.id="fb_"+id;bar.className="fbar";g.before(bar);
+bar.addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;FL[id][k]=e.target.type=="checkbox"?e.target.checked:e.target.value.replace(/[أإآ]/g,"ا").toLowerCase()===""?"":k=="q"?e.target.value.trim().replace(/[أإآ]/g,"ا").toLowerCase():e.target.value;redraw()});
+bar.addEventListener("click",e=>{if(!e.target.dataset.reset)return;FL[id]={};bar.dataset.sig="";redraw()})}
+const opts={};Object.keys(FAC).forEach(k=>opts[k]=[...new Set(base.flatMap(a=>FAC[k][1](FTXT(a[0]))))].sort((a,b)=>a.localeCompare(b,"ar",{numeric:true})));
+const top=Math.max(0,...base.map(a=>FPR(a[0]))),steps=[500,1000,1500,2000,3000,5000,7500,10000,15000,20000,30000,50000].filter((v,i,A)=>v<top||A[i-1]<top);
+const sig=JSON.stringify([opts,steps]);if(bar.dataset.sig===sig)return;bar.dataset.sig=sig;const f=FL[id];
+const sel=(k,l,o)=>o.length?`<select data-k="${k}" aria-label="${l}"><option value="">${l}</option>${o.map(v=>`<option value="${esc(v[0])}"${f[k]==v[0]?" selected":""}>${esc(v[1])}</option>`).join("")}</select>`:"";
+bar.innerHTML=(id=="sg"?`<input type="search" data-k="q" placeholder="دوّر في السيستمات..." aria-label="بحث في السيستمات">`:"")+
+sel("so","الترتيب",[["up","الأرخص أولاً"],["dn","الأغلى أولاً"],["off","أكبر خصم"]])+sel("max","السعر",steps.map(v=>[v,"لحد "+fm(v)+" ج"]))+
+Object.keys(FAC).map(k=>sel(k,FAC[k][0],opts[k].map(v=>[v,v]))).join("")+
+`<label><input type="checkbox" data-k="of"> عروض بس</label><label><input type="checkbox" data-k="av"> المتاح بس</label><button type="button" data-reset="1">مسح الفلتر</button>`}
+function prods(){const base=P.map((x,i)=>[x,i]).filter(a=>!a[0].h&&!a[0].sy);fbar("pg",base,prods);
+const l=flist("pg",P.map((x,i)=>[x,i]).filter(([x])=>!(x.h||(cat=="♥ المفضلة"?!isFav(x):(x.sy||cat!="الكل"&&x.c!=cat))||qs&&!x.n.toLowerCase().includes(qs))));
+$("pg").innerHTML=l.map(a=>card(a[0],a[1])).join("")||'<p style="color:var(--mut);grid-column:1/-1">مفيش منتجات بالمواصفات دي.</p>'}
 
-function syR(){const el=$("sg");if(!el)return;el.innerHTML=P.map((x,i)=>x.sy&&!x.h?card(x,i):"").join("")||'<p style="color:var(--mut);grid-column:1/-1">مفيش سيستمات هنا لسه.</p>'}
+function syR(){const el=$("sg");if(!el)return;const base=P.map((x,i)=>[x,i]).filter(a=>a[0].sy&&!a[0].h);fbar("sg",base,syR);
+el.innerHTML=flist("sg",base).map(a=>card(a[0],a[1])).join("")||'<p style="color:var(--mut);grid-column:1/-1">'+(base.length?"مفيش سيستمات بالمواصفات دي.":"مفيش سيستمات هنا لسه.")+'</p>'}
 function secOn(k){return k=="products"?S.vp!==false:k=="systems"?S.vs!==false&&P.some(x=>x.sy&&!x.h):k=="calc"?S.vc!==false:k=="web"?S.wo!==false:true}
 window.rqVo=secOn;
 function secVis(){["products","systems","calc"].forEach(k=>{const b=document.querySelector('#vt [data-view="'+k+'"]');if(b)b.hidden=!secOn(k)});
