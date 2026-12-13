@@ -1142,11 +1142,11 @@ function viewOf(el){var n=el;while(n&&n!==d.body){if(n.getAttribute&&n.getAttrib
 function show(v){els.forEach(function(e){e.classList.toggle("vh",(" "+e.getAttribute("data-v")+" ").indexOf(" "+v+" ")<0)});
 tabs.forEach(function(b){var on=b.dataset.view===v;b.classList.toggle("on",on);b.setAttribute("aria-selected",on?"true":"false")});
 d.body.setAttribute("data-view",v);cur=v;try{var a=d.querySelector("#vt .on");if(a)a.scrollIntoView({inline:"center",block:"nearest"})}catch(e){}}
-function route(first){var h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}if(h==="home")h="products";var v="products",tg=null,prev=cur;if(h.indexOf("p-")===0){var pi=window.rqFind?window.rqFind(h.slice(2)):-1;if(pi>=0){window.rqRender(pi);v="product";h=""}}
+function route(first){var h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}if(h==="home")h="systems";var v="systems",tg=null,prev=cur;if(h.indexOf("p-")===0){var pi=window.rqFind?window.rqFind(h.slice(2)):-1;if(pi>=0){window.rqRender(pi);v="product";h=""}}
 if(V[h]){v=h;var e0=d.getElementById(h);if(e0&&viewOf(e0)===h)tg=e0}
 else if(h==="contact"){v="contact";tg=d.getElementById("contact")}
 else if(h){var e=d.getElementById(h),w=e&&viewOf(e);if(w){v=w;tg=e}}
-if(v!=="product"&&window.rqVo&&!window.rqVo(v)){v=["products","systems","works","services","calc","contact"].filter(function(k){return window.rqVo(k)})[0]||"works";tg=null}
+if(v!=="product"&&window.rqVo&&!window.rqVo(v)){v=["systems","products","works","services","calc","contact"].filter(function(k){return window.rqVo(k)})[0]||"works";tg=null}
 if(byTab){tg=null;byTab=false}
 show(v);if(v!=="product"&&window.rqTitle)window.rqTitle();
 if(tg)setTimeout(function(){tg.scrollIntoView({behavior:first?"auto":"smooth",block:"start"})},0);
