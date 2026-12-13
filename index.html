@@ -1197,5 +1197,26 @@ hh();addEventListener("resize",hh);addEventListener("load",hh);
 route(true);
 })();
 </script>
+<button id="bk" type="button" aria-label="رجوع" hidden>→ رجوع</button>
+<style>#bk{position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:100000;font:inherit;font-weight:800;font-size:15px;color:#fff;background:#12263A;border:1px solid #2B6BE0;border-radius:30px;padding:10px 20px;box-shadow:0 4px 18px rgba(43,107,224,.55);cursor:pointer}#bk[hidden]{display:none}</style>
+<script>
+/* زرار رجوع خطوة واحدة */
+(function(){
+var b=document.getElementById("bk"),g=function(i){return document.getElementById(i)},n=(history.state&&history.state.bk)||0;
+var on=function(i){var e=g(i);return e&&e.classList.contains("on")};
+function home(){var h=location.hash;return h===""||h==="#"||h==="#home"||h==="#systems"}
+function up(){b.hidden=!(on("lbx")||on("dr")||on("ov")||!home())}
+function mark(){var st=history.state;if(st&&typeof st.bk=="number")n=st.bk;else{n++;try{history.replaceState(Object.assign({},st,{bk:n}),"")}catch(e){}}up()}
+try{if(!history.state||typeof history.state.bk!="number")history.replaceState(Object.assign({},history.state,{bk:0}),"")}catch(e){}
+addEventListener("hashchange",mark);addEventListener("popstate",up);
+b.onclick=function(e){e.stopPropagation();
+if(on("lbx")){g("lbx").querySelector(".lbc").click();return}
+if(on("dr")){g("dr").classList.remove("on");return}
+if(on("ov")){g("ov").classList.remove("on");document.body.style.overflow="";return}
+if(n>0)history.back();else location.hash="#systems"};
+["lbx","dr","ov"].forEach(function(i){var e=g(i);if(e)new MutationObserver(up).observe(e,{attributes:true,attributeFilter:["class"]})});
+up();
+})();
+</script>
 </body>
 </html>
