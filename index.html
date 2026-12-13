@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add("rq-wait")</script>
+<style>html.rq-wait body>*:not(header):not(#rqld):not(script):not(style){display:none!important}html.rq-wait header nav{visibility:hidden}#rqld{display:none}html.rq-wait #rqld{display:flex;justify-content:center;padding:96px 0}#rqld i{width:36px;height:36px;border-radius:50%;border:3px solid rgba(128,140,160,.3);border-top-color:#2B6BE0;animation:rqsp .8s linear infinite}@keyframes rqsp{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#rqld i{animation-duration:2.4s}}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>رقيب | تركيب وصيانة كاميرات المراقبة</title>
 <meta name="description" content="تركيب وصيانة كاميرات المراقبة للبيوت والمحلات والشركات. معاينة مجانية وضمان على الشغل.">
@@ -506,6 +508,7 @@ html.rq-noinst #ih,html.rq-noinst #ib2,html.rq-noinst #ib,html.rq-noinst [data-x
 <div id="pbar"></div>
 <header><div class="w"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="20" cy="20" r="10" fill="#2B6BE0"/><circle cx="20" cy="20" r="4.5" fill="#0A121A"/><circle cx="24.5" cy="15.5" r="2" fill="#fff" opacity=".85"/></svg><div class="logo" id="lg">رقيب<i>●</i></div></div>
 <nav><a href="#products">المنتجات</a><a href="#systems">سيستم مراقبة</a><a href="#works">أعمالنا</a><a href="#calc">احسب التكلفة</a><a href="#how">إزاي بنشتغل</a><a class="cta" href="#contact">احجز معاينة مجانية</a><button id="ih" aria-label="تثبيت التطبيق" title="تثبيت التطبيق" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M5 21h14"/></svg></button><button id="tg" aria-label="تبديل الوضع الليلي">◐</button></nav></div></header>
+<div id="rqld" role="status" aria-label="جاري التحميل"><i></i></div>
 <div id="vt" role="tablist" aria-label="أقسام الموقع"><button role="tab" data-view="products">المنتجات</button><button role="tab" data-view="systems">سيستم مراقبة</button><button role="tab" data-view="works">أعمالنا</button><button role="tab" data-view="web">تطوير المواقع</button><button role="tab" data-view="services">خدماتنا</button><button role="tab" data-view="calc">احسب تكلفتك</button><button role="tab" data-view="contact">تواصل</button></div>
 <div id="ib" role="status" hidden><img src="icon-192.png" alt="" width="40" height="40"><span><b>ثبّت رقيب</b><small>وصول أسرع للمنتجات والطلب من موبايلك</small></span><button class="btn" id="ibi">تثبيت</button><button id="ibx" aria-label="إغلاق">×</button></div>
 
@@ -921,6 +924,7 @@ P.forEach(x=>{if(x.id)snap["p"+x.id]=JSON.stringify(x);x.im=x.im||[];const lg=!(
 for(const f of [shell,more,restore,draw,rqSeo])try{f()}catch(e){dbg(e)}
 if(st=="fail"){$("calc").hidden=true;$("tabs").innerHTML="";$("pg").innerHTML='<p style="color:var(--mut)">مش قادر أحمّل المنتجات دلوقتي. حدّث الصفحة وجرب تاني.</p>';$("wk").innerHTML="";$("sg").innerHTML=""}
 else for(const f of [tabs,prods,syR,works])try{f()}catch(e){dbg(e)}
+document.documentElement.classList.remove("rq-wait");
 try{window.rqRoute&&window.rqRoute(true)}catch(e){}
 try{if(window.RQ_ADMIN)rqAdminStart()}catch(e){}}
 ad.addEventListener("click",async e=>{const t=e.target,x=t.dataset.x,i=+t.dataset.i;if(!x)return;if(t.tagName=="A")e.preventDefault();
@@ -980,7 +984,8 @@ $("k6").onclick=()=>{const q=quote();if(!q)return;qt={n:q.n,L:q.L,t:q.t};draw();
 ["nm","ph","ad","nt","dt","tp"].forEach(function(i){$(i).addEventListener("input",save)});try{$("dt").min=new Date().toISOString().slice(0,10)}catch(e){}
 $("sq").oninput=e=>{qs=e.target.value.trim().toLowerCase();prods();if(qs)$("products").scrollIntoView({behavior:"smooth"})};
 $("al").onclick=e=>{e.preventDefault();ses()?A():L()};
-boot();
+function rqReveal(){document.documentElement.classList.remove("rq-wait")}
+boot().catch(function(e){try{dbg(e)}catch(_){}}).then(rqReveal);setTimeout(rqReveal,20000);
 </script>
 <script>
 (function(){
