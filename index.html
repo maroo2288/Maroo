@@ -14,7 +14,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>رقيب | تركيب وصيانة كاميرات المراقبة</title>
 <meta name="description" content="تركيب وصيانة كاميرات المراقبة للبيوت والمحلات والشركات. معاينة مجانية وضمان على الشغل.">
-<meta name="theme-color" content="#12263A">
+<meta name="theme-color" content="#050810">
+<script>try{var _r=document.documentElement,_t=localStorage.getItem("th")==="light"?"light":"dark";_r.setAttribute("data-theme",_t);var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.content=_t==="dark"?"#050810":"#12263A"}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
 <link rel="preload" href="fonts/tajawal-arabic-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/tajawal-arabic-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
@@ -510,6 +511,26 @@ html.rq-noinst #ih,html.rq-noinst #ib2,html.rq-noinst #ib,html.rq-noinst [data-x
 .rw .sw{min-width:120px;border-radius:20px;font-weight:700}
 .rw .sw.on{background:#1FAF57;color:#fff;border-color:#1FAF57}
 .rw .sw.off{background:#D7263D;color:#fff;border-color:#D7263D}
+</style>
+<style id="rq-neon">
+:root[data-theme="dark"]{--bg:#070B14;--card:#0E1626;--ink:#EAF1FF;--mut:#8EA0BD;--line:rgba(120,170,255,.16);--acc:#2D8CFF;--acc2:#27D3FF;--hero:#050810;--heroink:#EAF1FF;--pri:#EAF1FF;--prit:#050810;color-scheme:dark}
+[data-theme="dark"] body{background:radial-gradient(900px 460px at 50% -140px,rgba(45,140,255,.16),transparent 70%),var(--bg)}
+[data-theme="dark"] header{border-bottom-color:rgba(45,140,255,.28);box-shadow:0 1px 24px rgba(39,211,255,.07)}
+[data-theme="dark"] .btn:not(.o),[data-theme="dark"] .cta2 .btn{background:linear-gradient(90deg,#2D8CFF,#27D3FF);color:#031120;box-shadow:0 0 20px rgba(39,211,255,.28)}
+[data-theme="dark"] .btn.o{border-color:rgba(120,170,255,.5);color:var(--ink)}
+[data-theme="dark"] .pc:hover{border-color:rgba(45,140,255,.55);box-shadow:0 0 0 1px rgba(45,140,255,.3),0 12px 36px rgba(39,211,255,.12)}
+[data-theme="dark"] #vt{background:rgba(14,22,38,.92);border-bottom-color:rgba(45,140,255,.2)}
+[data-theme="dark"] #vt button.on{background:linear-gradient(90deg,#2D8CFF,#27D3FF);color:#031120;border-color:transparent}
+[data-theme="dark"] .pvtabs button.on{color:var(--acc2);border-color:var(--acc2)}
+[data-theme="dark"] .pvth button.on{border-color:var(--acc2)}
+[data-theme="dark"] :focus-visible{outline-color:var(--acc2)}
+#tg{font-size:18px;line-height:1}
+a,button,[data-pd],.pc{-webkit-tap-highlight-color:transparent}
+.pc{transition:transform .25s cubic-bezier(.3,.9,.3,1),box-shadow .25s,border-color .25s}
+.pc:active{transform:scale(.975)}
+#vt button{transition:background .25s,color .25s,transform .15s}#vt button:active{transform:scale(.94)}
+.pvtabs button,.pvth button{transition:color .2s,border-color .2s,transform .15s}.pvtabs button:active,.pvth button:active{transform:scale(.95)}
+@media(prefers-reduced-motion:reduce){.pc,.btn,#vt button,.pvtabs button,.pvth button{transition:none!important}.pc:active,.btn:active,#vt button:active{transform:none!important}}
 </style>
 </head>
 <body>
@@ -1030,8 +1051,9 @@ boot().catch(function(e){try{dbg(e)}catch(_){}}).then(rqReveal);setTimeout(rqRev
 <script>
 (function(){
 var d=document,r=d.documentElement,q=function(s){return d.querySelector(s)};
-r.removeAttribute("data-theme");try{var t=localStorage.getItem("th");if(t)r.setAttribute("data-theme",t)}catch(e){}
-q("#tg").onclick=function(){var a=r.getAttribute("data-theme"),dk=a?a==="dark":matchMedia("(prefers-color-scheme:dark)").matches,n=dk?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("th",n)}catch(e){}};
+var tgb=q("#tg"),tm=q('meta[name="theme-color"]');function thSync(n){r.setAttribute("data-theme",n);if(tm)tm.content=n==="dark"?"#050810":"#12263A";if(tgb){tgb.textContent=n==="dark"?"☀":"☾";tgb.setAttribute("aria-label",n==="dark"?"التبديل إلى الوضع النهاري":"التبديل إلى الوضع الليلي")}}
+try{thSync(localStorage.getItem("th")==="light"?"light":"dark")}catch(e){thSync("dark")}
+q("#tg").onclick=function(){var n=r.getAttribute("data-theme")==="dark"?"light":"dark";thSync(n);try{localStorage.setItem("th",n)}catch(e){}};
 var pb=q("#pbar"),bt=q("#bt");
 function sc(){var m=r.scrollHeight-innerHeight;pb.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";bt.classList.toggle("on",scrollY>700)}
 addEventListener("scroll",sc,{passive:true});sc();
