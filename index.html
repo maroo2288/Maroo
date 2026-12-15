@@ -804,6 +804,42 @@ $("okv").innerHTML='<div class="okc">✓</div><h2>تم تجهيز طلبك</h2><
 cart={};qt=null;cp=0;cpn="";$("nt").value="";$("dt").value="";$("tp").value="";draw();$("dr").classList.add("done")};
 setInterval(function(){$("ts").textContent=new Date().toISOString().slice(0,19).replace("T"," ")},1000);
 const U="Maroo",H="bc06ad39483d83a60192d5e3ae24de71ab7743e9b9a81250eb87616dbf2f2ff6",ad=$("ad2");let T="p",ed=null,dirty=0;
+const IMP_L={p:"منتج",y:"سيستم مراقبة",w:"شغل منفّذ (الأعمال)",sv:"خدمة تركيب",wd:"تطوير مواقع — باقة",wp:"تطوير مواقع — مشروع",fq:"سؤال شائع",x:"تجاهل (ما يتضافش)"};
+function impArr(k){if(k=="p"||k=="y")return P;if(k=="w")return W;S[k]=S[k]||[];return S[k]}
+function impKey(k){return k=="p"||k=="y"?"n":k=="w"?"t":k=="fq"?"q":"n"}
+function impNm(it){return String(it.n||it.t||it.q||"").trim()}
+function impKind(it,src){if(src&&src!="P")return src;if(src=="P")return it.sy?"y":"p";if(it.q&&it.a)return"fq";if(it.u)return"wp";if(it.k&&it.t)return"w";return it.sy?"y":"p"}
+function impFind(k,nm){const a=impArr(k),f=impKey(k);return a.findIndex(x=>String(x[f]||"").trim()===nm)}
+function impMake(k,r){const it=r.it,k0=r.k0,nm=impNm(it),ds=String(it.ds||it.d||it.a||""),pr=typeof it.p=="number"?it.p:(parseFloat(String(it.p||"").replace(/[^\d.]/g,""))||0);
+const same=k0==k||(k0=="p"&&k=="y")||(k0=="y"&&k=="p");
+if(same){const o=JSON.parse(JSON.stringify(it));delete o.id;
+if(k=="p"||k=="y"){o.n=nm;o.im=Array.isArray(o.im)?o.im:[];o.f=Array.isArray(o.f)?o.f:[];if(k=="y"){o.sy=true;o.c="سيستم مراقبة"}else{delete o.sy;o.c=r.cat}}
+if(k=="w")o.im=Array.isArray(o.im)?o.im:[];return o}
+const im=Array.isArray(it.im)?it.im:[];
+if(k=="p"||k=="y"){const o={n:nm,c:k=="y"?"سيستم مراقبة":r.cat,p:pr,o:0,b:String(it.b||""),i:"📦",s:"",h:false,rv:"",f:[],im:im,ds:ds,ld:"",bn:"",sp:"",pt:"",nb:"",sku:""};if(k=="y")o.sy=true;return o}
+if(k=="w")return{k:typeof it.c=="string"?it.c:"",t:nm,d:ds,c:0,h:"",im:im};
+if(k=="sv")return{n:nm,d:ds,p:pr?String(pr):(typeof it.p=="string"?it.p:"")};
+if(k=="wd")return{n:nm,p:typeof it.p=="string"&&it.p?it.p:(pr?"يبدأ من "+pr+" جنيه":"حسب المتطلبات"),d:ds,f:Array.isArray(it.f)?it.f.join("\n"):(typeof it.f=="string"?it.f:String(it.bn||"")),b:String(it.b||"")};
+if(k=="wp")return{n:nm,d:ds,u:String(it.u||"")};
+if(k=="fq")return{q:String(it.q||nm),a:String(it.a||ds)};
+return null}
+function impOpen(j){const rows=[];
+const add=(a,src)=>(Array.isArray(a)?a:[]).forEach(it=>{if(it&&typeof it=="object"&&impNm(it)){const k=impKind(it,src);rows.push({it:it,k0:k,k:k,sel:true,cat:S.cats.includes(it.c)?it.c:(S.cats[0]||"")})}});
+if(Array.isArray(j))add(j,null);else if(j&&typeof j=="object"){add(j.P,"P");add(j.W,"w");const q=j.S||{};["wd","wp","sv","fq"].forEach(k=>add(j[k]||q[k],k));if(!rows.length)add([j.product||j],null)}
+if(!rows.length)throw 0;
+if(!document.getElementById("impcss")){const st=document.createElement("style");st.id="impcss";st.textContent="#impv{position:fixed;inset:0;z-index:90;background:var(--bg,#0A1626);color:var(--ink,#EAF1F6);overflow:auto;padding:14px 14px 110px;padding-top:calc(14px + env(safe-area-inset-top,0px))}#impv h2{margin:0 0 4px}#impv .ims{color:var(--mut,#8aa);font-size:14px;margin:0 0 12px;line-height:1.8}#impv .imr{background:var(--card,#12202F);border:1px solid var(--line,#2a3b4d);border-radius:14px;padding:12px;margin:0 0 10px}#impv .imr.off{opacity:.5}#impv .imt{display:flex;gap:10px;align-items:flex-start}#impv .imt input[type=checkbox]{width:22px;height:22px;flex:none;margin-top:2px}#impv .imt img{width:54px;height:54px;object-fit:cover;border-radius:8px;flex:none}#impv .imt b{display:block;line-height:1.6;word-break:break-word}#impv .imt small{color:var(--mut,#8aa)}#impv .imb{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;margin-inline-start:6px}#impv .imb.n{background:#1f9d55;color:#fff}#impv .imb.u{background:#d98a00;color:#fff}#impv select{width:100%;margin-top:8px;font:inherit;padding:9px;border-radius:10px;border:1px solid var(--line,#2a3b4d);background:var(--bg,#0A1626);color:var(--ink,#EAF1F6)}#impv .imf{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg,#0A1626);border-top:1px solid var(--line,#2a3b4d)}#impv .imf button{flex:1}";document.head.appendChild(st)}
+let ov=document.getElementById("impv");if(!ov){ov=document.createElement("div");ov.id="impv";document.body.appendChild(ov)}
+const N=r=>Number(r).toLocaleString("ar-EG");
+const rd=()=>{const top=ov.scrollTop;const n=rows.filter(r=>r.sel&&r.k!="x").length;
+ov.innerHTML=`<h2>الملف فيه ${rows.length} عنصر</h2><p class="ims">علّم على اللي عايز تضيفه، واختار لكل واحد يتضاف فين.</p><button class="btn o" data-a="all" style="color:var(--ink);margin:0 0 12px">تحديد الكل / إلغاء الكل</button>`+rows.map((r,i)=>{const nm=impNm(r.it),ex=r.k!="x"&&impFind(r.k,nm)>=0,pr=typeof r.it.p=="number"?r.it.p:(parseFloat(String(r.it.p||"").replace(/[^\d.]/g,""))||0),im=Array.isArray(r.it.im)&&r.it.im[0]&&String(r.it.im[0]).indexOf("data:image")==0?r.it.im[0]:"";
+return`<div class="imr${r.sel?"":" off"}"><div class="imt"><input type="checkbox" data-i="${i}" ${r.sel?"checked":""}>${im?`<img src="${im}" alt="">`:""}<div><b>${esc(nm)}</b><small>${pr?N(pr)+" جنيه":""}${r.k!="x"?`<span class="imb ${ex?"u":"n"}">${ex?"موجود — هيتحدّث":"جديد"}</span>`:""}</small></div></div><select data-d="${i}">${Object.keys(IMP_L).map(k=>`<option value="${k}" ${k==r.k?"selected":""}>${IMP_L[k]}</option>`).join("")}</select>${r.k=="p"?`<select data-ct="${i}">${S.cats.map(c=>`<option ${c==r.cat?"selected":""}>${esc(c)}</option>`).join("")}</select>`:""}</div>`}).join("")+`<div class="imf"><button class="btn o" data-a="no" style="color:var(--ink)">إلغاء</button><button class="btn" data-a="ok" ${n?"":"disabled"}>إضافة المحدد (${n})</button></div>`;ov.scrollTop=top};
+const close=()=>{ov.remove()};
+ov.onchange=e=>{const t=e.target,d=t.dataset;if(d.i!=null)rows[+d.i].sel=t.checked;else if(d.d!=null)rows[+d.d].k=t.value;else if(d.ct!=null)rows[+d.ct].cat=t.value;rd()};
+ov.onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;if(a=="no")return close();if(a=="all"){const v=!rows.every(r=>r.sel);rows.forEach(r=>r.sel=v);return rd()}
+if(a=="ok"){let ad=0,up=0;const ks={};rows.filter(r=>r.sel&&r.k!="x").forEach(r=>{const o=impMake(r.k,r),arr=impArr(r.k),i=impFind(r.k,impNm(r.it));if(!o)return;if(i>=0){if(arr[i].id)o.id=arr[i].id;if((r.k=="p"||r.k=="y"||r.k=="w")&&!o.id&&arr[i].id)o.id=arr[i].id;arr[i]=o;up++}else{if(r.k=="p"||r.k=="y"||r.k=="w")o.ord=arr.length;arr.push(o);ad++}ks[r.k]=1});
+close();dirty=1;ref();const kk=Object.keys(ks);if(kk.length==1&&(["p","y","w"].concat(Object.keys(C))).includes(kk[0]))T=kk[0];A();qToast("اتضاف "+ad+" وتحدّث "+up+" — دوس «حفظ التعديلات» فوق عشان يتحفظ")}};
+rd()}
+
 const sha=async s=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)))].map(x=>x.toString(16).padStart(2,"0")).join("");
 const ses=()=>window.FB&&FB.au.currentUser;
 const ref=()=>{tabs();prods();syR();works();more();draw();try{window.rqRoute&&window.rqRoute(true)}catch(e){}};
@@ -833,7 +869,7 @@ if(t=="p"||t=="w")h+=`<label>${t=="w"?"صورة التركيب، أو صورتي
 return h+`<p><button class="btn" data-x="sv">حفظ</button> <button class="btn o" data-x="cn" style="color:var(--ink)">رجوع</button></p>`}
 function sets(){return fld("اسم المحل","s_n",S.n)+fld("رقم الواتساب بكود الدولة (مثال 201012345678)","s_wa",S.wa)+fld("رقم الموبايل اللي يظهر للعملاء","s_t",S.t)+fld("الإيميل اللي يظهر للعملاء (اختياري، سيبه فاضي لو مش عايزه)","s_em",S.em||"")+fld("مواعيد الشغل","s_h",S.h)+fld("أقصى حجم للصورة قبل الضغط (ميجا)","s_mb",S.mb,"number")+fld("تركيب وكابلات لكل كاميرا (للحاسبة، جنيه)","s_ip",S.ip,"number")+fld("لينك فيسبوك","s_fb",S.so.fb)+fld("لينك انستجرام","s_ig",S.so.ig)+fld("لينك تيك توك","s_tk",S.so.tk)+`<label>معلومات تحت أزرار الشراء في صفحة المنتج (كل سطر)<textarea id="s_dl" rows="3">${esc(S.dl||"")}</textarea></label>`+`<h3>قسم تطوير المواقع</h3><label class="ck"><input type="checkbox" id="s_wo" ${S.wo!==false?"checked":""}> إظهار قسم تطوير المواقع في الموقع</label>${fld("العنوان","s_wt",S.wt||"")}<label>الوصف<textarea id="s_ws" rows="2">${esc(S.ws||"")}</textarea></label><label class="ck"><input type="checkbox" id="s_ai" ${S.ai!==false?"checked":""}> خصم المخزون تلقائياً لما أقبل الطلب (أو أحوّله لتم التواصل/التركيب)، ويرجع لو لغيته</label><button class="btn" data-x="ss" style="margin:12px 0">حفظ الإعدادات</button>
 <h3>الأقسام</h3>${S.cats.map((c,i)=>`<div class="rw"><b>${esc(c)}</b><span class="sp"></span><button data-x="cr" data-i="${i}">تسمية</button><button data-x="cd" data-i="${i}">حذف</button></div>`).join("")}<button class="btn" data-x="ca" style="margin:8px 0">+ قسم</button>
-<h3>استيراد منتجات أو باكج</h3><label>إضافة منتجات من ملف (بيضيف الجديد وبيحدّث اللي بنفس الاسم، ومبيمسحش حاجة)<input type="file" id="ri2" accept=".json"></label>
+<h3>استيراد من ملف</h3><label>اختار الملف وهتشوف اللي جواه وتحدد كل حاجة تتضاف فين (بيضيف الجديد وبيحدّث اللي بنفس الاسم، ومبيمسحش حاجة)<input type="file" id="ri2" accept=".json"></label>
 ${window.RQ_ADMIN?"":`<h3>تطبيق الأدمن</h3><p style="color:var(--mut);margin:0 0 8px;line-height:1.8">ثبّت لوحة التحكم كتطبيق منفصل على موبايلك بأيقونة خاصة، وتفتح على طول على تسجيل الدخول.</p><a class="btn o" href="https://maroo2288.github.io/Maroo-admin/" target="_blank" rel="noopener" style="color:var(--ink);display:inline-block">📲 افتح لوحة التحكم كتطبيق</a>`}<h3>نسخة احتياطية</h3><button class="btn" data-x="bk">تنزيل نسخة</button><label>استرجاع نسخة<input type="file" id="rs" accept=".json"></label>
 <h3>الحساب والزيارات</h3><button class="btn" data-x="fg2">ابعتلي لينك تغيير الباسورد</button> <a class="btn o" style="color:var(--ink)" target="_blank" rel="noopener" href="https://console.firebase.google.com/project/raqeeb-01/analytics">إحصائيات الزيارات</a>`}
 const VK={p:["vp","المنتجات"],y:["vs","سيستم مراقبة"],cm:["vc","احسب التكلفة"],rc:["vc","احسب التكلفة"],ac:["vc","احسب التكلفة"]};
@@ -1025,24 +1061,7 @@ else if(x=="qcx")qCsv()
 else if(x=="inst"){if(window.rqInstall)rqInstall()}
 else if(x=="pub")sync()});
 ad.addEventListener("input",e=>{if(e.target.id=="oq"){OQ=e.target.value.trim().toLowerCase();$("ox").innerHTML=obody()}});
-ad.addEventListener("change",async e=>{if(e.target.dataset.oid&&e.target.tagName=="SELECT"){const o=OR.find(z=>z.id==e.target.dataset.oid),ns=e.target.value,h=(o.hist||[]).concat([{s:ns,t:Date.now()}]);try{await FB.updateDoc(FB.doc(FB.db,"orders",o.id),{status:ns,hist:h});try{await FB.setDoc(FB.doc(FB.db,"track",o.id),{ref:oref(o),status:ns},{merge:true})}catch(_){}o.status=ns;o.hist=h;$("ox").innerHTML=obody();bdg()}catch(_){alert("ما اتغيرتش الحالة");e.target.value=o.status;return}try{await qInv(o,ns)}catch(_){}return}if(e.target.id=="ri2"){try{const j=JSON.parse(await e.target.files[0].text());if(!Array.isArray(j.P))throw 0;
-/* نافذة معاينة قبل الإضافة */
-const apply=dest=>{let add=0,upd=0;
-j.P.forEach(n=>{n.im=n.im||[];delete n.items;if(dest)n.sy=dest=="y";const k=P.findIndex(x=>String(x.n).trim()===String(n.n).trim());if(k>=0){n.id=P[k].id;P[k]=n;upd++}else{delete n.id;P.push(n);add++}if(!n.sy&&n.c&&!S.cats.includes(n.c))S.cats.push(n.c)});
-(j.W||[]).forEach(n=>{n.im=n.im||[];const k=W.findIndex(x=>String(x.t).trim()===String(n.t).trim());if(k>=0){n.id=W[k].id;W[k]=n}else{delete n.id;W.push(n)}});
-dirty=1;ref();A();qToast("اتضاف "+add+" وتحدّث "+upd+"، دوس حفظ التعديلات فوق")};
-const img=u=>/^(data:image\/|https:\/\/)/.test(u||"")?`<img src="${esc(u)}" alt="" style="width:52px;height:52px;object-fit:contain;background:#fff;border-radius:8px;flex:none">`:"";
-const row=(u,t)=>`<div style="display:flex;gap:10px;align-items:center;margin:6px 0">${img(u)}<span>${t}</span></div>`;
-const m=document.createElement("div");m.id="impm";m.style.cssText="position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,.65);display:grid;place-items:center;padding:14px";
-m.innerHTML=`<div style="background:var(--card);color:var(--ink);border-radius:16px;padding:18px;width:100%;max-width:460px;max-height:88vh;overflow:auto"><h3>اللي هيتضاف</h3>`+
-j.P.map(n=>`<div style="border-bottom:1px solid var(--line);padding:8px 0">${row((n.im||[])[0],`<b>${esc(n.n)}</b><br>${fm(n.o||n.p)} ج`)}`+
-(Array.isArray(n.items)?`<div style="padding-inline-start:12px;font-size:14px"><b>الباكج بيحتوي على:</b>${n.items.map((it,i)=>row(n.items.length===(n.im||[]).length?n.im[i]:"",esc(it.n)+" × "+(+it.q||1))).join("")}</div>`:"")+`</div>`).join("")+
-((j.W||[]).length?`<p>+ ${j.W.length} من الأعمال</p>`:"")+
-`<p style="margin:12px 0 6px"><b>أضيفه في:</b></p><select id="impd" style="width:100%;padding:10px;border-radius:10px;font:inherit"><option value="">زي ما هو في الملف</option><option value="y"${j.P.length&&j.P.every(n=>n.sy)?" selected":""}>سيستم مراقبة</option><option value="p">المنتجات</option></select><div style="display:flex;gap:10px;margin-top:14px"><button class="btn" id="impok">إضافة</button><button class="btn o" id="impno" style="color:var(--ink)">إلغاء</button></div></div>`;
-($("ad2")||document.body).appendChild(m);
-m.querySelector("#impno").onclick=()=>m.remove();
-m.querySelector("#impok").onclick=()=>{const d=m.querySelector("#impd").value;m.remove();apply(d)};
-}catch(_){alert("الملف ده مش ملف منتجات صحيح")}e.target.value="";return}
+ad.addEventListener("change",async e=>{if(e.target.dataset.oid&&e.target.tagName=="SELECT"){const o=OR.find(z=>z.id==e.target.dataset.oid),ns=e.target.value,h=(o.hist||[]).concat([{s:ns,t:Date.now()}]);try{await FB.updateDoc(FB.doc(FB.db,"orders",o.id),{status:ns,hist:h});try{await FB.setDoc(FB.doc(FB.db,"track",o.id),{ref:oref(o),status:ns},{merge:true})}catch(_){}o.status=ns;o.hist=h;$("ox").innerHTML=obody();bdg()}catch(_){alert("ما اتغيرتش الحالة");e.target.value=o.status;return}try{await qInv(o,ns)}catch(_){}return}if(e.target.id=="ri2"){try{impOpen(JSON.parse(await e.target.files[0].text()))}catch(_){alert(_===0||_ instanceof SyntaxError?"الملف ده مش ملف منتجات صحيح":"مشكلة في الاستيراد: "+(_&&_.message))}e.target.value="";return}
 if(e.target.id=="rs"){try{const j=JSON.parse(await e.target.files[0].text());if(!Array.isArray(j.P)||!Array.isArray(j.W))throw 0;const q=j.S||{};delete q.ph;P=j.P;W=j.W;S=Object.assign(S,q);P.forEach(x=>{x.im=x.im||[];x.gl=true;delete x._gs});W.forEach(x=>{x.im=x.im||[]});dirty=1;shell();ref();A();alert("اتسترجعت النسخة، دوس نشر عشان تتحفظ")}catch(_){alert("الملف ده مش نسخة احتياطية صحيحة")}return}
 if(e.target.id!="f_im")return;grab();const d=ed.d;
 let shr=false;
